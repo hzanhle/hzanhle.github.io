@@ -102,16 +102,13 @@ export function Hero() {
         >
           <div className="relative aspect-square">
             <div className="absolute inset-0 rounded-full bg-brand" />
-            <div className="absolute inset-3 rounded-full border border-white/40 dark:border-white/30" />
-            {/* Taller than the circle with only the bottom rounded, so the head pops out of the top. */}
-            <div className="absolute inset-x-0 bottom-0 h-[122%] overflow-hidden rounded-b-full">
-              <img
-                src={avatar}
-                alt={`Portrait of ${profile.name}`}
-                className="absolute bottom-0 left-1/2 h-[94%] w-auto max-w-none -translate-x-1/2"
-                fetchPriority="high"
-              />
-            </div>
+            {/* Full photo (with its own background) cropped to a circle inside a brand-colour ring. */}
+            <img
+              src={avatar}
+              alt={`Portrait of ${profile.name}`}
+              className="absolute inset-2.5 h-[calc(100%-1.25rem)] w-[calc(100%-1.25rem)] rounded-full object-cover"
+              fetchPriority="high"
+            />
           </div>
 
           {chips.map(({ label, Icon, color, pos, delay }) => (
